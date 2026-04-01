@@ -1,0 +1,687 @@
+<!-- start Simple Custom CSS and JS -->
+<style type="text/css">
+/* === GLOBAL: dark background everywhere === */
+body,
+.wp-site-blocks,
+.entry-content,
+.wp-block-post-content {
+    background-color: #0a0f1e !important;
+}
+
+/* Outer columns block */
+.wp-block-columns:first-of-type,
+.wp-block-columns:first-of-type > .wp-block-column {
+    background: #0a0f1e !important;
+}
+
+/* Inner nested columns that hold the moving columns */
+.wp-block-columns:has(.moving-column),
+.wp-block-column:has(.moving-column) {
+    background: #0a0f1e !important;
+}
+
+/* 1. Scroller container */
+.vertical-marquee-wrapper {
+    height: 100vh !important;
+    overflow: hidden !important;
+    display: flex !important;
+    position: relative;
+    background-color: #0a0f1e;
+    background-image:
+        linear-gradient(rgba(0, 255, 180, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 180, 0.04) 1px, transparent 1px),
+        radial-gradient(ellipse at 50% 50%, rgba(0, 120, 255, 0.08) 0%, transparent 70%);
+    background-size: 40px 40px, 40px 40px, 100% 100%;
+    animation: gridPulse 6s ease-in-out infinite alternate;
+}
+
+@keyframes gridPulse {
+    0%   { background-color: #0a0f1e; }
+    50%  { background-color: #0d1428; }
+    100% { background-color: #080c18; }
+}
+
+.vertical-marquee-wrapper::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 3px,
+        rgba(0, 0, 0, 0.08) 3px,
+        rgba(0, 0, 0, 0.08) 4px
+    );
+}
+
+.vertical-marquee-wrapper > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* 2. Moving columns */
+.moving-column {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 0 10px;
+    will-change: transform;
+    background: #0a0f1e;
+}
+
+.moving-column .wp-block-cover {
+    cursor: zoom-in;
+    border-radius: 6px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background-color: #0a0f1e;
+}
+
+.moving-column .wp-block-cover:hover {
+    transform: scale(1.03);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+/* 3. Scroll animations */
+.col-animate-up   { animation: scrollUp   40s linear infinite; }
+.col-animate-down { animation: scrollDown 40s linear infinite; }
+.col-animate-1    { animation: scrollUp   30s linear infinite; }
+.col-animate-2    { animation: scrollDown 20s linear infinite; }
+
+@keyframes scrollUp   { 0% { transform: translateY(0);    } 100% { transform: translateY(-50%); } }
+@keyframes scrollDown { 0% { transform: translateY(-50%); } 100% { transform: translateY(0);    } }
+
+.vertical-marquee-wrapper:hover .moving-column {
+    animation-play-state: paused;
+}
+
+/* 4. Modal overlay */
+#myModal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.85);
+    cursor: zoom-out;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+#myModal.is-visible {
+    display: flex;
+    animation: fadeInOverlay 0.3s ease forwards;
+}
+
+@keyframes fadeInOverlay {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+#myModal-content {
+    max-width: 88vw;
+    max-height: 88vh;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    animation: floatIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    cursor: default;
+}
+
+@keyframes floatIn {
+    from { transform: scale(0.6) translateY(30px); opacity: 0; }
+    to   { transform: scale(1)   translateY(0);    opacity: 1; }
+}
+
+/* 5. HERO PANEL */
+.wp-block-column.hero {
+    position: relative;
+    background: #050a14 !important;
+    overflow: hidden;
+}
+
+.wp-block-column.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background:
+        radial-gradient(ellipse at 20% 50%, rgba(0, 200, 255, 0.12) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 20%, rgba(120, 0, 255, 0.10) 0%, transparent 50%),
+        radial-gradient(ellipse at 60% 80%, rgba(0, 255, 150, 0.07) 0%, transparent 50%);
+    animation: auroraShift 10s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+@keyframes auroraShift {
+    0%   { opacity: 1;   transform: scale(1)    rotate(0deg);  }
+    50%  { opacity: 0.7; transform: scale(1.1)  rotate(2deg);  }
+    100% { opacity: 1;   transform: scale(1.05) rotate(-2deg); }
+}
+
+.wp-block-column.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image:
+        linear-gradient(rgba(0, 200, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 200, 255, 0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: gridMove 20s linear infinite;
+}
+
+@keyframes gridMove {
+    0%   { background-position: 0 0; }
+    100% { background-position: 50px 50px; }
+}
+
+.wp-block-column.hero > * {
+    position: relative;
+    z-index: 2;
+}
+
+.wp-block-column.hero h2,
+.wp-block-column.hero .wp-block-heading {
+    color: #ffffff !important;
+    font-family: 'Courier New', monospace !important;
+    text-shadow:
+        0 0 10px rgba(0, 200, 255, 0.8),
+        0 0 30px rgba(0, 200, 255, 0.4),
+        0 0 60px rgba(0, 200, 255, 0.2) !important;
+    animation: textFlicker 5s ease-in-out infinite alternate;
+    letter-spacing: 0.05em;
+}
+
+@keyframes textFlicker {
+    0%, 95%, 100% { opacity: 1;    }
+    96%            { opacity: 0.85; }
+    97%            { opacity: 1;    }
+    98%            { opacity: 0.9;  }
+}
+
+.wp-block-column.hero p {
+    color: rgba(180, 230, 255, 0.85) !important;
+    font-family: 'Courier New', monospace !important;
+    font-size: 0.85rem !important;
+    letter-spacing: 0.08em;
+    text-shadow: 0 0 8px rgba(0, 200, 255, 0.3);
+    border-left: 2px solid rgba(0, 200, 255, 0.4);
+    padding-left: 12px !important;
+    animation: fadeSlideIn 1.2s ease forwards;
+}
+
+@keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0);    }
+}
+
+.wp-block-column.hero.has-border-color {
+    border-color: rgba(0, 200, 255, 0.5) !important;
+    box-shadow:
+        inset 4px 0 20px rgba(0, 200, 255, 0.08),
+        -2px 0 20px rgba(0, 200, 255, 0.15) !important;
+}
+
+/* =============================================
+   FEATURED PROJECTS FOLDER
+   ============================================= */
+
+#featured-folder-btn {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    margin-top: 28px;
+    margin-left: 14px;
+    cursor: pointer;
+    background: rgba(0, 200, 255, 0.06);
+    border: 1px solid rgba(0, 200, 255, 0.3);
+    border-radius: 8px;
+    padding: 10px 20px;
+    outline: none;
+    position: relative;
+    z-index: 10;
+    transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+#featured-folder-btn:hover {
+    background: rgba(0, 200, 255, 0.12);
+    border-color: rgba(0, 200, 255, 0.7);
+    box-shadow: 0 0 20px rgba(0, 200, 255, 0.2);
+}
+
+#featured-folder-btn .folder-icon {
+    font-size: 26px;
+    line-height: 1;
+    animation: folderPulse 3s ease-in-out infinite;
+}
+
+@keyframes folderPulse {
+    0%, 100% { filter: drop-shadow(0 0 4px rgba(0,200,255,0.5)); }
+    50%       { filter: drop-shadow(0 0 12px rgba(0,200,255,1)); }
+}
+
+#featured-folder-btn .folder-label {
+    font-family: 'Courier New', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    color: rgba(0, 200, 255, 0.9);
+    text-transform: uppercase;
+    text-shadow: 0 0 8px rgba(0,200,255,0.5);
+}
+
+/* =============================================
+   PROJECTS OVERLAY — card style matching image
+   ============================================= */
+
+#projects-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    background: rgba(5, 10, 25, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    align-items: flex-start;
+    justify-content: center;
+    overflow-y: auto;
+    padding: 60px 20px 40px;
+}
+
+#projects-overlay.is-open {
+    display: flex;
+    animation: fadeInOverlay 0.3s ease forwards;
+}
+
+#projects-wrapper {
+    width: 100%;
+    max-width: 1000px;
+}
+
+#projects-heading {
+    text-align: center;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 40px;
+}
+
+#projects-heading span { color: #a855f7; }
+
+#projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    animation: fanOut 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes fanOut {
+    from { opacity: 0; transform: scale(0.85) translateY(40px); }
+    to   { opacity: 1; transform: scale(1)    translateY(0);    }
+}
+
+.proj-card {
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.proj-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 40px rgba(168,85,247,0.25);
+}
+
+.proj-banner {
+    height: 160px;
+    background: var(--c1);
+    position: relative;
+    overflow: hidden;
+}
+
+.proj-banner::before {
+    content: "";
+    position: absolute;
+    top: -20px; left: -20px;
+    width: 200px; height: 200px;
+    background: var(--c2);
+    clip-path: polygon(0 0, 70% 0, 100% 100%, 0 100%);
+}
+
+.proj-banner::after {
+    content: "";
+    position: absolute;
+    top: 10px; left: 30px;
+    width: 140px; height: 140px;
+    background: var(--c3);
+    clip-path: polygon(20% 0%, 100% 0%, 80% 100%, 0% 100%);
+    opacity: 0.85;
+}
+
+.proj-body {
+    padding: 18px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+
+.proj-title {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #7c3aed;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.proj-desc {
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 0.82rem;
+    color: #374151;
+    line-height: 1.6;
+}
+
+.proj-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+
+.proj-tag {
+    font-size: 0.7rem;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: #f3f4f6;
+    color: #4b5563;
+    border: 1px solid #e5e7eb;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.proj-links {
+    display: flex;
+    gap: 16px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #f3f4f6;
+}
+
+.proj-link {
+    font-size: 0.78rem;
+    color: #7c3aed;
+    text-decoration: none;
+    font-family: 'Segoe UI', sans-serif;
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.proj-link:hover { color: #a855f7; }
+
+#projects-close {
+    position: fixed;
+    top: 20px;
+    right: 28px;
+    color: #fff;
+    font-size: 36px;
+    font-weight: 300;
+    cursor: pointer;
+    z-index: 9999;
+    opacity: 0.7;
+    transition: opacity 0.2s, transform 0.2s;
+    user-select: none;
+}
+
+#projects-close:hover {
+    opacity: 1;
+    transform: rotate(90deg) scale(1.1);
+}
+
+/* Featured Projects button — cyber theme */
+.wp-block-column.hero .wp-block-button__link,
+.wp-block-column.hero .wp-element-button {
+    background: transparent !important;
+    border: 1.5px solid #00c8ff !important;
+    color: #00c8ff !important;
+    font-family: 'Courier New', monospace !important;
+    font-size: 0.75rem !important;
+    letter-spacing: 0.18em !important;
+    text-transform: uppercase !important;
+    border-radius: 4px !important;
+    padding: 12px 28px !important;
+    position: relative;
+    overflow: hidden;
+    transition: color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease !important;
+    box-shadow: 0 0 10px rgba(0,200,255,0.2), inset 0 0 10px rgba(0,200,255,0.05) !important;
+}
+
+.wp-block-column.hero .wp-block-button__link::before,
+.wp-block-column.hero .wp-element-button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #00c8ff;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+    z-index: 0;
+}
+
+.wp-block-column.hero .wp-block-button__link:hover::before,
+.wp-block-column.hero .wp-element-button:hover::before {
+    transform: scaleX(1);
+}
+
+.wp-block-column.hero .wp-block-button__link:hover,
+.wp-block-column.hero .wp-element-button:hover {
+    color: #050a14 !important;
+    box-shadow: 0 0 24px rgba(0,200,255,0.6), 0 0 48px rgba(0,200,255,0.2) !important;
+}
+
+.wp-block-column.hero .wp-block-button__link span,
+.wp-block-column.hero .wp-element-button span,
+.wp-block-column.hero .wp-block-button__link,
+.wp-block-column.hero .wp-element-button {
+    position: relative;
+    z-index: 1;
+}
+#myModal-close {
+    position: fixed;
+    top: 20px;
+    right: 28px;
+    color: #fff;
+    font-size: 36px;
+    font-weight: 300;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 10000;
+    opacity: 0.8;
+    transition: opacity 0.2s, transform 0.2s;
+    user-select: none;
+}
+
+#myModal-close:hover {
+    opacity: 1;
+    transform: rotate(90deg) scale(1.1);
+}
+
+/* =============================================
+   PEEKING ROBOT — decorative only
+   ============================================= */
+#peeking-robot {
+    position: fixed;
+    bottom: 80px;
+    right: -85px;
+    z-index: 9990;
+    width: 115px;
+    pointer-events: none;
+    animation: robotPeek 5s ease-in-out infinite;
+    filter: drop-shadow(-4px 0 12px rgba(0, 200, 255, 0.5));
+}
+
+@keyframes robotPeek {
+    0%   { right: -85px; }
+    25%  { right: -25px; }
+    55%  { right: -40px; }
+    75%  { right: -25px; }
+    100% { right: -85px; }
+}
+
+/* =============================================
+   FLOATING CONTACT ICONS
+   ============================================= */
+#contact-float {
+    position: fixed;
+    left: 20px;
+    bottom: 40px;
+    z-index: 9990;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+}
+
+#contact-float::after {
+    content: "";
+    display: block;
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, rgba(0,200,255,0.5), transparent);
+    margin-top: 4px;
+}
+
+.contact-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(0,200,255,0.35);
+    border-radius: 50%;
+    background: rgba(5,10,20,0.7);
+    color: #00c8ff;
+    text-decoration: none;
+    font-size: 18px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+    backdrop-filter: blur(4px);
+    position: relative;
+    animation: iconFloat 3s ease-in-out infinite;
+}
+
+.contact-icon:nth-child(2) { animation-delay: 0.4s; }
+
+@keyframes iconFloat {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-5px); }
+}
+
+.contact-icon:hover {
+    transform: translateY(-4px) scale(1.15) !important;
+    box-shadow: 0 0 20px rgba(0,200,255,0.6);
+    border-color: #00c8ff;
+    background: rgba(0,200,255,0.12);
+}
+
+.contact-icon::before {
+    content: attr(data-tip);
+    position: absolute;
+    left: 52px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(5,10,20,0.92);
+    color: #00c8ff;
+    font-family: 'Courier New', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    padding: 4px 10px;
+    border-radius: 4px;
+    border: 1px solid rgba(0,200,255,0.3);
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+.contact-icon:hover::before { opacity: 1; }
+</style>
+
+<div id="myModal">
+  <span id="myModal-close" title="Close">&times;</span>
+  <img id="myModal-content" alt="Preview">
+</div>
+
+<!-- Projects Overlay -->
+<div id="projects-overlay">
+  <span id="projects-close" title="Close">&times;</span>
+  <div id="projects-wrapper">
+    <h2 id="projects-heading">Featured <span>Projects</span></h2>
+    <div id="projects-grid">
+
+      <div class="proj-card">
+        <div class="proj-banner" style="--c1:#1a3a6b;--c2:#2176ae;--c3:#38b6ff"></div>
+        <div class="proj-body">
+          <div class="proj-title">E-Commerce Platform</div>
+          <div class="proj-desc">Full-stack online store with cart, checkout, and admin dashboard. Integrated payment gateway and real-time inventory.</div>
+          <div class="proj-tags"><span class="proj-tag">PHP</span><span class="proj-tag">MySQL</span><span class="proj-tag">JS</span></div>
+          <div class="proj-links"><a href="#" class="proj-link">&#128279; View Code</a><a href="#" class="proj-link">&#127758; Live Demo</a></div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-banner" style="--c1:#0d2b45;--c2:#1565c0;--c3:#42a5f5"></div>
+        <div class="proj-body">
+          <div class="proj-title">Task Manager App</div>
+          <div class="proj-desc">Kanban-style project management tool with drag-and-drop, user auth, and real-time collaboration features.</div>
+          <div class="proj-tags"><span class="proj-tag">React</span><span class="proj-tag">Node.js</span><span class="proj-tag">MongoDB</span></div>
+          <div class="proj-links"><a href="#" class="proj-link">&#128279; View Code</a><a href="#" class="proj-link">&#127758; Live Demo</a></div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-banner" style="--c1:#1b2a4a;--c2:#283593;--c3:#5c6bc0"></div>
+        <div class="proj-body">
+          <div class="proj-title">Portfolio Website</div>
+          <div class="proj-desc">Responsive personal portfolio with animated sections, dark theme, and custom WordPress block editor integration.</div>
+          <div class="proj-tags"><span class="proj-tag">WordPress</span><span class="proj-tag">CSS</span><span class="proj-tag">JS</span></div>
+          <div class="proj-links"><a href="#" class="proj-link">&#128279; View Code</a></div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-banner" style="--c1:#0a1f3c;--c2:#0077b6;--c3:#00b4d8"></div>
+        <div class="proj-body">
+          <div class="proj-title">Auth System</div>
+          <div class="proj-desc">Secure login and registration system with JWT tokens, role-based access control, and OAuth2 social login.</div>
+          <div class="proj-tags"><span class="proj-tag">PHP</span><span class="proj-tag">JWT</span><span class="proj-tag">OAuth2</span></div>
+          <div class="proj-links"><a href="#" class="proj-link">&#128279; View Code</a></div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-banner" style="--c1:#162032;--c2:#1976d2;--c3:#64b5f6"></div>
+        <div class="proj-body">
+          <div class="proj-title">Analytics Dashboard</div>
+          <div class="proj-desc">Real-time data visualization dashboard with charts, filters, and exportable reports for business metrics.</div>
+          <div class="proj-tags"><span class="proj-tag">Vue.js</span><span class="proj-tag">Chart.js</span><span class="proj-tag">REST API</span></div>
+          <div class="proj-links"><a href="#" class="proj-link">&#128279; View Code</a><a href="#" class="proj-link">&#127758; Live Demo</a></div>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-banner" style="--c1:#0f1e35;--c2:#1565c0;--c3:#29b6f6"></div>
+        <div class="proj-body">
+          <div class="proj-title">Chat Application</div>
+          <div class="proj-desc">Real-time messaging app with WebSocket support, group rooms, file sharing, and message history.</div>
+          <div class="proj-tags"><span class="proj-tag">Socket.io</span><span class="proj-tag">Node.js</span><span class="proj-tag">React</span></div>
+          <div class="proj-links"><a href="#" class="proj-link">&#128279; View Code</a><a href="#" class="proj-link">&#127758; Live Demo</a></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<!-- end Simple Custom CSS and JS -->

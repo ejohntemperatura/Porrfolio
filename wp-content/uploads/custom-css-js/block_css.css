@@ -1,0 +1,104 @@
+﻿<style>
+/* 1. Reset Container and Scroller */
+.vertical-marquee-wrapper {
+    height: 100vh !important;
+    overflow: hidden !important;
+    display: flex !important;
+    background: #fdfdfc;
+}
+
+.moving-column {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 0 10px;
+}
+
+/* 2. Styling the clickable images */
+.moving-column .has-modal {
+    cursor: zoom-in; /* Changes mouse to a magnifying glass */
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.moving-column .has-modal:hover {
+    transform: scale(1.02); /* Slight pop on hover */
+}
+
+/* 3. Infinite Animations */
+.col-animate-up { animation: scrollUp 40s linear infinite; }
+.col-animate-down { animation: scrollDown 40s linear infinite; }
+@keyframes scrollUp { 0% { transform: translateY(0); } 100% { transform: translateY(-50%); } }
+@keyframes scrollDown { 0% { transform: translateY(-50%); } 100% { transform: translateY(0); } }
+
+.vertical-marquee-wrapper:hover .moving-column {
+    animation-play-state: paused; /* Pause on hover */
+}
+
+/* 4. The Modal (Float) CSS */
+#myModal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 9999; /* Sit on top of everything */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto; /* Enable scroll if needed */
+    background-color: rgba(0,0,0,0.9); /* Black w/ opac */
+    cursor: zoom-out; /* Click background to exit */
+    align-items: center;
+    justify-content: center;
+}
+
+#myModal.is-visible {
+    display: flex;
+}
+
+#myModal-content {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    animation: zoom 0.4s;
+}
+
+@keyframes zoom {
+    from {transform:scale(0)}
+    to {transform:scale(1)}
+}
+
+/* Featured Projects button — cyber theme */
+.wp-block-column.hero .wp-block-button__link,
+.wp-block-column.hero .wp-element-button {
+    background: transparent !important;
+    border: 1.5px solid #00c8ff !important;
+    color: #00c8ff !important;
+    font-family: "Courier New", monospace !important;
+    font-size: 0.75rem !important;
+    letter-spacing: 0.18em !important;
+    text-transform: uppercase !important;
+    border-radius: 4px !important;
+    padding: 12px 28px !important;
+    position: relative !important;
+    overflow: hidden !important;
+    transition: color 0.3s ease, box-shadow 0.3s ease !important;
+    box-shadow: 0 0 10px rgba(0,200,255,0.2), inset 0 0 10px rgba(0,200,255,0.05) !important;
+    z-index: 1 !important;
+}
+.wp-block-column.hero .wp-block-button__link:hover,
+.wp-block-column.hero .wp-element-button:hover {
+    background: #00c8ff !important;
+    color: #050a14 !important;
+    box-shadow: 0 0 24px rgba(0,200,255,0.7) !important;
+}
+</style>
+
+<div id="myModal">
+  <img id="myModal-content" alt="Float View">
+</div>
+
+
+
